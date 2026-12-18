@@ -1,3 +1,4 @@
+
 """Command-line checks for common repository maintenance issues."""
 from __future__ import annotations
 
@@ -7,6 +8,8 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
+
+from .dependencies import check_dependencies
 
 REQUIRED_FILES = {
     "README.md": "Add a README explaining what the project does and how to use it.",
@@ -82,6 +85,9 @@ def check_repository(repo: Path) -> list[dict[str, str]]:
                     "check": "broken-link",
                     "message": f"{markdown_file.relative_to(repo)} links to missing path: {target}",
                 })
+
+    # Check pinned Python dependencies.
+    findings.extend(check_dependencies(repo))
 
     return findings
 
