@@ -24,21 +24,31 @@ It skips unpinned requirements and other requirement formats. Checking package v
 ## Requirements
 
 - Python 3.9 or newer
+- Git (required for installation directly from GitHub)
 - Internet connection for dependency version checks
 
 ## Installation
 
-Clone the repository:
+Install the latest release directly from GitHub:
+
+```bash
+python -m pip install "git+https://github.com/sharbelyacoub910-ux/repo-beacon.git@v0.1.0"
+```
+
+Verify the installation:
+
+```bash
+repo-beacon --help
+```
+
+### Installing from source
+
+If you want to contribute to RepoBeacon or modify its code:
 
 ```bash
 git clone https://github.com/sharbelyacoub910-ux/repo-beacon.git
 cd repo-beacon
-```
-
-Install RepoBeacon:
-
-```bash
-python -m pip install -e .
+python -m pip install -e ".[dev]"
 ```
 
 ## Usage
