@@ -1,25 +1,41 @@
 # RepoBeacon
 
-**A lightweight command-line tool for checking the health of GitHub repositories.**
+**A lightweight command-line tool for checking the health and maintenance of software repositories.**
 
-RepoBeacon helps maintainers catch basic repository hygiene issues before they become frustrating for contributors. The first release checks for essential community files and broken relative links in Markdown files.
+RepoBeacon helps maintainers identify common repository maintenance issues before they become frustrating for contributors. It provides simple checks for repository documentation, Markdown links, and outdated Python dependencies.
 
-## Current checks
+## Features
 
-- Required files: `README.md` and `LICENSE`
-- Recommended community files: `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`
-- Broken relative links in Markdown files
-- Markdown links that point outside the repository
+RepoBeacon currently checks for:
 
-RepoBeacon is an early-stage project. It does not currently audit dependency freshness, security vulnerabilities, or repository traffic.
+- **Required files:** Detects missing `README.md` and `LICENSE` files.
+- **Community files:** Warns when `CONTRIBUTING.md` or `CODE_OF_CONDUCT.md` is missing.
+- **Broken Markdown links:** Finds relative links pointing to files or directories that do not exist.
+- **External repository links:** Warns about Markdown links that point outside the repository.
+- **Outdated dependencies:** Checks pinned Python dependencies in `requirements.txt` against the latest versions published on PyPI.
+- **JSON output:** Provides machine-readable results for automation and other tools.
+
+### Dependency checker limitations
+
+The dependency checker currently supports exact version pins, such as `requests==2.28.0`.
+
+It skips unpinned requirements and other requirement formats. Checking package versions requires an internet connection to access PyPI. It does not currently audit security vulnerabilities.
 
 ## Requirements
 
 - Python 3.9 or newer
+- Internet connection for dependency version checks
 
-## Install locally
+## Installation
 
-From the repository root:
+Clone the repository:
+
+```bash
+git clone https://github.com/sharbelyacoub910-ux/repo-beacon.git
+cd repo-beacon
+```
+
+Install RepoBeacon:
 
 ```bash
 python -m pip install -e .
@@ -39,40 +55,51 @@ Check another repository:
 repo-beacon C:/path/to/project
 ```
 
-Get machine-readable output:
+Get machine-readable JSON output:
 
 ```bash
 repo-beacon . --json
 ```
 
-The command exits with:
-- `0` when no required-file errors are found
-- `1` when required-file errors are found
-- `2` when the supplied path is not a directory
+## Exit codes
 
-Warnings (such as missing recommended files or broken links) are reported but do not cause a failing exit status in this first release.
+| Code | Meaning |
+|---|---|
+| `0` | No required-file errors found |
+| `1` | One or more required-file errors found |
+| `2` | The supplied path is not a directory |
+
+Warnings are reported but do not cause a failing exit status.
 
 ## Development
 
-Run the tests:
+Install the development dependencies:
 
 ```bash
 python -m pip install -e ".[dev]"
-python -m pytest
 ```
+
+Run the test suite:
+
+```bash
+python -m pytest -v
+```
+
+RepoBeacon uses GitHub Actions to automatically run its tests when changes are pushed or pull requests are opened.
 
 ## Roadmap
 
 - [ ] Add configurable checks
-- [ ] Add GitHub Actions integration
-- [ ] Add dependency metadata checks
+- [ ] Support more Python dependency requirement formats
 - [ ] Improve Markdown link parsing and reporting
 - [ ] Publish package documentation
 
 ## Contributing
 
-Contributions, bug reports, and suggestions are welcome. Please open an issue before making a large change.
+Contributions, bug reports, and suggestions are welcome!
+
+Please open an issue before making a large change. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+RepoBeacon is released under the MIT License. See [LICENSE](LICENSE) for details.
